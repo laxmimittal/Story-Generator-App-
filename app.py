@@ -8,7 +8,7 @@ tokenizer.pad_token = tokenizer.eos_token
 
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
-    device_map="auto"
+    model = AutoModelForCausalLM.from_pretrained(model_name)
 )
 
 generator = pipeline(
