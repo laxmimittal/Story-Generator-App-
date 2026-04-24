@@ -1,16 +1,16 @@
 import gradio as gr
 from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
 
+#model
 model_name = "gpt2-medium"
 
+# tokenizer
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 tokenizer.pad_token = tokenizer.eos_token
 
-model = AutoModelForCausalLM.from_pretrained(
-    model_name,
-    model = AutoModelForCausalLM.from_pretrained(model_name)
-)
+model = AutoModelForCausalLM.from_pretrained(model_name)
 
+# pipeline
 generator = pipeline(
     "text-generation",
     model=model,
@@ -18,6 +18,7 @@ generator = pipeline(
     pad_token_id=tokenizer.eos_token_id
 )
 
+# function
 def generate_story(prompt, temperature, top_p, top_k, max_tokens):
     if prompt.strip() == "":
         return "Please enter a prompt."
@@ -51,6 +52,7 @@ Story:
     return story
 
 
+# UI
 with gr.Blocks() as demo:
     gr.Markdown("# ✨ AI Story Generator")
     gr.Markdown("Generate creative stories using GPT-2 Medium")
